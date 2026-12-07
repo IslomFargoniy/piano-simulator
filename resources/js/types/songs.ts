@@ -17,6 +17,8 @@ export type SongSummary = {
     difficulty_label: string;
     bpm: number;
     duration_ms: number;
+    /** MIDI pitches of the melody's opening, for a small picture of the tune. */
+    preview: number[];
     /** Present only for signed-in players; null until the song is played. */
     best_score?: number | null;
 };

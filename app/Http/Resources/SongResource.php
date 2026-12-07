@@ -30,6 +30,7 @@ class SongResource extends JsonResource
             'difficulty_label' => $this->difficulty->label(),
             'bpm' => $this->bpm,
             'duration_ms' => $this->duration_ms,
+            'preview' => $this->preview ?? [],
             'best_score' => $this->whenHas('best_score'),
             'notes' => $this->whenHas('notes'),
         ];

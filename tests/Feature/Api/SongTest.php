@@ -42,3 +42,27 @@ test('a single song comes with its notes', function () {
 test('an unknown song returns 404', function () {
     $this->getJson('/api/v1/songs/no-such-song')->assertNotFound();
 });
+
+test('the song list carries the opening of each melody as a preview', function () {
+    Song::factory()->create(['notes' => [
+        ['midi' => 48, 'start' => 0, 'duration' => 900, 'hand' => 'left'],
+        ['midi' => 64, 'start' => 0, 'duration' => 400, 'hand' => 'right'],
+        ['midi' => 67, 'start' => 0, 'duration' => 400, 'hand' => 'right'],
+        ['midi' => 62, 'start' => 500, 'duration' => 400, 'hand' => 'right'],
+    ]]);
+
+    $response = $this->getJson(route('api.v1.songs.index'));
+
+    $response->assertOk()->assertJsonPath('data.0.preview', [67, 62]);
+});
+
+test('the preview of a left-hand-only song uses its left-hand notes', function () {
+    Song::factory()->create(['notes' => [
+        ['midi' => 48, 'start' => 0, 'duration' => 400, 'hand' => 'left'],
+        ['midi' => 50, 'start' => 500, 'duration' => 400, 'hand' => 'left'],
+    ]]);
+
+    $response = $this->getJson(route('api.v1.songs.index'));
+
+    $response->assertOk()->assertJsonPath('data.0.preview', [48, 50]);
+});

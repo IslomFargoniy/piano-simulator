@@ -22,6 +22,7 @@ use Illuminate\Support\Carbon;
  * @property SongDifficulty $difficulty
  * @property int $bpm
  * @property int $duration_ms
+ * @property list<int>|null $preview
  * @property list<array{midi: int, start: int, duration: int, hand: string}> $notes
  * @property int|null $best_score
  * @property Carbon|null $created_at
@@ -38,7 +39,43 @@ class Song extends Model
      *
      * @var list<string>
      */
-    public const array SUMMARY_COLUMNS = ['id', 'slug', 'title', 'composer', 'difficulty', 'bpm', 'duration_ms'];
+    public const array SUMMARY_COLUMNS = ['id', 'slug', 'title', 'composer', 'difficulty', 'bpm', 'duration_ms', 'preview'];
+
+    private const int PREVIEW_LENGTH = 14;
+
+    /**
+     * The opening of the melody as MIDI pitches: the top right-hand note at
+     * each of the first moments of the song. Song lists draw it as a small
+     * picture of the tune without loading every note.
+     *
+     * @param  list<array{midi: int, start: int, duration: int, hand: string}>  $notes
+     * @return list<int>
+     */
+    public static function previewOf(array $notes): array
+    {
+        $melody = array_filter($notes, fn (array $note): bool => $note['hand'] === 'right') ?: $notes;
+        $topNoteAt = [];
+
+        foreach ($melody as $note) {
+            $topNoteAt[$note['start']] = max($topNoteAt[$note['start']] ?? 0, $note['midi']);
+        }
+
+        ksort($topNoteAt);
+
+        return array_slice(array_values($topNoteAt), 0, self::PREVIEW_LENGTH);
+    }
+
+    /**
+     * Keep the preview in step with the notes.
+     */
+    protected static function booted(): void
+    {
+        static::saving(function (Song $song): void {
+            if ($song->isDirty('notes') || $song->preview === null) {
+                $song->preview = self::previewOf($song->notes);
+            }
+        });
+    }
 
     /**
      * @return HasMany<SongProgress, $this>
@@ -79,6 +116,7 @@ class Song extends Model
         return [
             'difficulty' => SongDifficulty::class,
             'notes' => 'array',
+            'preview' => 'array',
         ];
     }
 }
