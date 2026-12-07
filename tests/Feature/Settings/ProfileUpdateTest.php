@@ -93,6 +93,7 @@ test('email verification status is unchanged when the email address is unchanged
 
 test('user can delete their account', function () {
     $user = User::factory()->create();
+    $user->createToken('Pixel 9');
 
     $response = $this
         ->actingAs($user)
@@ -105,7 +106,8 @@ test('user can delete their account', function () {
         ->assertRedirect(route('home'));
 
     $this->assertGuest();
-    expect($user->fresh())->toBeNull();
+    expect($user->fresh())->toBeNull()
+        ->and($user->tokens()->count())->toBe(0);
 });
 
 test('correct password must be provided to delete account', function () {

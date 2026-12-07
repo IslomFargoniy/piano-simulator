@@ -2,6 +2,7 @@ package uz.simulator.piano.data
 
 import retrofit2.Response
 import retrofit2.http.Body
+import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.Path
@@ -19,6 +20,9 @@ interface PianoApi {
 
     @POST("logout")
     suspend fun logout(): Response<Unit>
+
+    @DELETE("user")
+    suspend fun deleteAccount(): Response<Unit>
 
     @POST("songs/{slug}/progress")
     suspend fun saveScore(@Path("slug") slug: String, @Body body: ScoreRequest): DataEnvelope<ProgressRecord>

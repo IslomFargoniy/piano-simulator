@@ -70,4 +70,12 @@
     <string name="sign_in_not_configured">Google orqali kirish hali sozlanmagan.</string>
     <string name="signed_in_as">Siz kirgansiz</string>
     <string name="sign_out">Chiqish</string>
+    <string name="delete_account">Hisobni o‘chirish</string>
+    <string name="delete_account_title">Hisobni o‘chirasizmi?</string>
+    <string name="delete_account_body">Ismingiz, email manzilingiz va barcha natijalaringiz serverdan butunlay o‘chiriladi. Buni qaytarib bo‘lmaydi.</string>
+    <string name="delete_account_confirm">Butunlay o‘chirish</string>
+    <string name="cancel">Bekor qilish</string>
+    <string name="delete_account_failed">Hisobni o‘chirib bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring.</string>
+    <string name="account_deleted">Hisobingiz va natijalaringiz o‘chirildi.</string>
+    <string name="privacy_policy">Maxfiylik siyosati</string>
 </resources>

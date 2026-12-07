@@ -1,4 +1,4 @@
-import { Head } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 import { useState } from 'react';
 import Keyboard from '@/components/piano/keyboard';
 import PianoControls from '@/components/piano/piano-controls';
@@ -14,6 +14,7 @@ import { useMetronome } from '@/hooks/use-metronome';
 import { useMidiInput } from '@/hooks/use-midi-input';
 import { usePiano } from '@/hooks/use-piano';
 import { useRecorder } from '@/hooks/use-recorder';
+import { privacy } from '@/routes';
 
 export default function Piano() {
     const piano = usePiano();
@@ -104,6 +105,13 @@ export default function Piano() {
                             >
                                 CC BY 3.0
                             </a>
+                            {' · '}
+                            <Link
+                                href={privacy()}
+                                className="underline underline-offset-2"
+                            >
+                                Maxfiylik siyosati
+                            </Link>
                         </p>
                     </div>
 

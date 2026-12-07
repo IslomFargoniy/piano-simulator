@@ -17,6 +17,7 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
 
     Route::middleware('auth:sanctum')->group(function () {
         Route::get('user', [AuthController::class, 'user'])->name('user');
+        Route::delete('user', [AuthController::class, 'destroy'])->name('user.destroy');
         Route::post('logout', [AuthController::class, 'logout'])->name('logout');
         Route::get('progress', [SongProgressController::class, 'index'])->name('progress.index');
         Route::post('songs/{song:slug}/progress', [SongProgressController::class, 'store'])->name('songs.progress.store');

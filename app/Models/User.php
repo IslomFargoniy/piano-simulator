@@ -38,6 +38,16 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     use HasApiTokens, HasFactory, Notifiable, PasskeyAuthenticatable, TwoFactorAuthenticatable;
 
     /**
+     * Tokens are not tied to the users table by a foreign key, so they go here.
+     */
+    protected static function booted(): void
+    {
+        static::deleting(function (User $user) {
+            $user->tokens()->delete();
+        });
+    }
+
+    /**
      * @return HasMany<SongProgress, $this>
      */
     public function songProgress(): HasMany

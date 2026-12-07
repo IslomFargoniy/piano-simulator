@@ -111,6 +111,16 @@ class AuthController extends Controller
     }
 
     /**
+     * Delete the signed-in account with its results and every token.
+     */
+    public function destroy(Request $request): Response
+    {
+        $request->user()->delete();
+
+        return response()->noContent();
+    }
+
+    /**
      * A token would skip the second factor, so such accounts stay web-only.
      */
     private function refuseTwoFactorAccount(User $user, string $field): void

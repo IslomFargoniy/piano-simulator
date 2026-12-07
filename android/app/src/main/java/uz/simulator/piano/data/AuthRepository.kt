@@ -10,6 +10,17 @@ class AuthRepository(private val api: PianoApi, private val sessions: SessionSto
         UserSession(response.token, response.user.name, response.user.email).also { sessions.save(it) }
     }
 
+    /**
+     * Delete the account on the server with all its results, then forget it here.
+     * Fails (and keeps the sign-in) when the server could not be reached or refused.
+     */
+    suspend fun deleteAccount(): Result<Unit> = runCatching {
+        val response = api.deleteAccount()
+
+        check(response.isSuccessful) { "Account deletion failed with HTTP ${response.code()}" }
+        sessions.clear()
+    }
+
     /** Forget the sign-in here even if the server cannot be told (offline). */
     suspend fun signOut() {
         runCatching { api.logout() }

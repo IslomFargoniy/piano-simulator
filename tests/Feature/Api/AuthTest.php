@@ -1,6 +1,8 @@
 <?php
 
+use App\Models\SongProgress;
 use App\Models\User;
+use Laravel\Sanctum\PersonalAccessToken;
 use Laravel\Sanctum\Sanctum;
 
 test('registering creates the account and returns a working token', function () {
@@ -98,4 +100,26 @@ test('the user endpoint does not expose private account fields', function () {
     $response->assertOk()->assertJsonMissingPath('data.password')
         ->assertJsonMissingPath('data.two_factor_secret')
         ->assertJsonMissingPath('data.remember_token');
+});
+
+test('deleting the account removes the user, their results and every token', function () {
+    $user = User::factory()->create();
+    $token = $user->createToken('Pixel 9')->plainTextToken;
+    $user->createToken('Tablet');
+    SongProgress::factory()->for($user)->create();
+    $other = SongProgress::factory()->create();
+
+    $this->withToken($token)->deleteJson(route('api.v1.user.destroy'))->assertNoContent();
+
+    expect($user->fresh())->toBeNull()
+        ->and(PersonalAccessToken::query()->count())->toBe(0)
+        ->and(SongProgress::query()->pluck('id')->all())->toBe([$other->id]);
+});
+
+test('deleting the account returns 401 without a token', function () {
+    $user = User::factory()->create();
+
+    $this->deleteJson(route('api.v1.user.destroy'))->assertUnauthorized();
+
+    expect($user->fresh())->not->toBeNull();
 });

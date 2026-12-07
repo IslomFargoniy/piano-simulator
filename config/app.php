@@ -17,6 +17,18 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Contact Email
+    |--------------------------------------------------------------------------
+    |
+    | The public address shown on the privacy policy and account deletion
+    | pages (and in the Google Play listing).
+    |
+    */
+
+    'contact_email' => env('CONTACT_EMAIL'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Application Environment
     |--------------------------------------------------------------------------
     |
