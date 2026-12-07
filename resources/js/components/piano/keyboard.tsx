@@ -95,7 +95,14 @@ export default function Keyboard({
         }
 
         event.preventDefault();
-        event.currentTarget.setPointerCapture(event.pointerId);
+
+        try {
+            // Keeps move/up events coming when the finger leaves the keys.
+            event.currentTarget.setPointerCapture(event.pointerId);
+        } catch {
+            // The pointer is already gone; the note must still sound.
+        }
+
         pointers.current.set(event.pointerId, hit.midi);
         onNoteOn(hit.midi, hit.velocity);
     }

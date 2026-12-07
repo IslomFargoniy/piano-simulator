@@ -6,6 +6,10 @@ import {
 } from '@/lib/piano/notes';
 
 const TARGET_KEY_WIDTH = 48;
+/** Song mode may squeeze keys this narrow to keep the whole song on screen. */
+const MIN_KEY_WIDTH = 24;
+/** ...and never stretches them wider than this on big screens. */
+const MAX_KEY_WIDTH = 72;
 const MIN_WHITE_KEYS = 8;
 const WHITE_KEYS_PER_OCTAVE = 7;
 
@@ -15,6 +19,12 @@ function clamp(value: number, min: number, max: number): number {
 
 function whiteIndexAtOrBelow(midi: number): number {
     const white = isBlackKey(midi) ? midi - 1 : midi;
+
+    return clamp(WHITE_KEYS.indexOf(white), 0, WHITE_KEYS.length - 1);
+}
+
+function whiteIndexAtOrAbove(midi: number): number {
+    const white = isBlackKey(midi) ? midi + 1 : midi;
 
     return clamp(WHITE_KEYS.indexOf(white), 0, WHITE_KEYS.length - 1);
 }
@@ -57,24 +67,31 @@ export function useKeyboardWindow({ fit }: Options = {}) {
         MIDDLE_C_WHITE_INDEX -
         WHITE_KEYS_PER_OCTAVE *
             Math.floor(Math.floor(whiteCount / WHITE_KEYS_PER_OCTAVE) / 2);
+    let fits = true;
 
     if (fit) {
         const low = whiteIndexAtOrBelow(fit.low);
-        const high = whiteIndexAtOrBelow(fit.high + 1);
-        const needed = high - low + 1;
+        const needed = whiteIndexAtOrAbove(fit.high) - low + 1;
+        const mostKeys =
+            width === 0
+                ? whiteCount
+                : clamp(
+                      Math.floor(width / MIN_KEY_WIDTH),
+                      MIN_WHITE_KEYS,
+                      WHITE_KEYS.length,
+                  );
 
-        if (needed <= whiteCount) {
-            // The song fits: centre it, and on wide screens trim spare keys.
-            whiteCount = Math.max(
+        // One spare key each side; squeeze on phones, do not stretch on desktops.
+        whiteCount = Math.min(
+            mostKeys,
+            Math.max(
                 needed + 2,
-                Math.min(whiteCount, needed + WHITE_KEYS_PER_OCTAVE),
+                Math.round(width / MAX_KEY_WIDTH),
                 MIN_WHITE_KEYS,
-            );
-            whiteCount = Math.min(whiteCount, WHITE_KEYS.length);
-            defaultFirst = low - Math.floor((whiteCount - needed) / 2);
-        } else {
-            defaultFirst = low;
-        }
+            ),
+        );
+        fits = needed <= whiteCount;
+        defaultFirst = low - Math.max(0, Math.floor((whiteCount - needed) / 2));
     }
 
     const maxFirst = WHITE_KEYS.length - whiteCount;
@@ -111,6 +128,8 @@ export function useKeyboardWindow({ fit }: Options = {}) {
         highestMidi,
         /** The lowest C on screen: where the computer keyboard starts. */
         firstC,
+        /** False when a song's range is wider than the screen can show. */
+        fits,
         canShiftDown: firstWhite > 0,
         canShiftUp: firstWhite < maxFirst,
         shiftOctave,
