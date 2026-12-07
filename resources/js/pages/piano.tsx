@@ -94,6 +94,17 @@ export default function Piano() {
                             Bir nechta barmoq bilan chaling. Kengroq klaviatura
                             uchun telefonni yonboshlating.
                         </p>
+                        <p className="text-xs text-muted-foreground/80">
+                            Tovushlar: Salamander Grand Piano — Alexander Holm,{' '}
+                            <a
+                                href="https://creativecommons.org/licenses/by/3.0/"
+                                target="_blank"
+                                rel="noreferrer"
+                                className="underline underline-offset-2"
+                            >
+                                CC BY 3.0
+                            </a>
+                        </p>
                     </div>
 
                     <div className="bg-neutral-900 px-1.5 pb-1.5 sm:px-3 sm:pb-3">
