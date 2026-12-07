@@ -4,25 +4,53 @@ import Keyboard from '@/components/piano/keyboard';
 import PianoControls from '@/components/piano/piano-controls';
 import SiteHeader from '@/components/piano/site-header';
 import StartOverlay from '@/components/piano/start-overlay';
+import StudioPanel from '@/components/piano/studio-panel';
 import {
     computerKeyHints,
     useComputerKeyboard,
 } from '@/hooks/use-computer-keyboard';
 import { useKeyboardWindow } from '@/hooks/use-keyboard-window';
+import { useMetronome } from '@/hooks/use-metronome';
+import { useMidiInput } from '@/hooks/use-midi-input';
 import { usePiano } from '@/hooks/use-piano';
+import { useRecorder } from '@/hooks/use-recorder';
 
 export default function Piano() {
     const piano = usePiano();
     const keys = useKeyboardWindow();
     const [showNoteNames, setShowNoteNames] = useState(false);
+    const recorder = useRecorder(piano);
+    const metronome = useMetronome(piano.engine);
+
+    // Everything the player does goes through these, so it can be recorded.
+    function playNoteOn(midi: number, velocity: number): void {
+        piano.noteOn(midi, velocity);
+        recorder.capture({ kind: 'on', midi, velocity });
+    }
+
+    function playNoteOff(midi: number): void {
+        piano.noteOff(midi);
+        recorder.capture({ kind: 'off', midi });
+    }
+
+    function playSustain(down: boolean): void {
+        piano.setSustain(down);
+        recorder.capture({ kind: 'pedal', down });
+    }
+
+    const midi = useMidiInput({
+        onNoteOn: playNoteOn,
+        onNoteOff: playNoteOff,
+        onSustain: playSustain,
+    });
 
     useComputerKeyboard({
         enabled: piano.status === 'started',
         baseMidi: keys.firstC,
-        onNoteOn: piano.noteOn,
-        onNoteOff: piano.noteOff,
+        onNoteOn: playNoteOn,
+        onNoteOff: playNoteOff,
         onShiftOctave: keys.shiftOctave,
-        onSustain: piano.setSustain,
+        onSustain: playSustain,
     });
 
     return (
@@ -39,7 +67,7 @@ export default function Piano() {
                         canShiftUp={keys.canShiftUp}
                         onShiftOctave={keys.shiftOctave}
                         sustain={piano.sustain}
-                        onSustainChange={piano.setSustain}
+                        onSustainChange={playSustain}
                         showNoteNames={showNoteNames}
                         onShowNoteNamesChange={setShowNoteNames}
                         volume={piano.volume}
@@ -48,7 +76,12 @@ export default function Piano() {
                 </div>
 
                 <main className="flex min-h-0 flex-1 flex-col">
-                    <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-2 p-4 text-center text-sm text-muted-foreground">
+                    <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-4 overflow-y-auto p-4 text-center text-sm text-muted-foreground">
+                        <StudioPanel
+                            recorder={recorder}
+                            metronome={metronome}
+                            midi={midi}
+                        />
                         <p className="hidden pointer-fine:block">
                             Klaviaturadan chaling: <Kbd>A</Kbd> <Kbd>S</Kbd>{' '}
                             <Kbd>D</Kbd> <Kbd>F</Kbd> <Kbd>G</Kbd> <Kbd>H</Kbd>{' '}
@@ -73,8 +106,8 @@ export default function Piano() {
                                 activeNotes={piano.activeNotes}
                                 hints={computerKeyHints(keys.firstC)}
                                 showNoteNames={showNoteNames}
-                                onNoteOn={piano.noteOn}
-                                onNoteOff={piano.noteOff}
+                                onNoteOn={playNoteOn}
+                                onNoteOff={playNoteOff}
                             />
                         </div>
                     </div>
