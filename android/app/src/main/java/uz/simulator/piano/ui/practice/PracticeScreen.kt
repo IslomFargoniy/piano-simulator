@@ -2,6 +2,8 @@ package uz.simulator.piano.ui.practice
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -10,6 +12,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -312,24 +315,36 @@ private fun PracticeContent(
                 }
 
                 if (!running) {
-                    Box(
+                    BoxWithConstraints(
                         Modifier.fillMaxSize().background(PianoColors.Stage.copy(alpha = 0.78f)).padding(8.dp),
-                        contentAlignment = Alignment.Center,
                     ) {
-                        val finished = result
+                        // On short phones the stage is only ~200dp tall: lay the card out
+                        // compactly, and let it scroll rather than clip its buttons.
+                        val compact = maxHeight < 260.dp
+                        Column(
+                            Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = maxHeight)
+                                .verticalScroll(rememberScrollState()),
+                            verticalArrangement = Arrangement.Center,
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                        ) {
+                            val finished = result
 
-                        if (finished != null) {
-                            ResultCard(finished, mode, saved, onOpenProfile, onBack, ::start)
-                        } else {
-                            StartCard(
-                                mode = mode,
-                                showHands = hasBothHands && mode != PracticeMode.Listen,
-                                handIndex = handIndex,
-                                onHand = { handIndex = it },
-                                again = finishedListening,
-                                fits = fitted.fits,
-                                onStart = ::start,
-                            )
+                            if (finished != null) {
+                                ResultCard(finished, mode, saved, onOpenProfile, onBack, ::start)
+                            } else {
+                                StartCard(
+                                    mode = mode,
+                                    showHands = hasBothHands && mode != PracticeMode.Listen,
+                                    handIndex = handIndex,
+                                    onHand = { handIndex = it },
+                                    again = finishedListening,
+                                    fits = fitted.fits,
+                                    compact = compact,
+                                    onStart = ::start,
+                                )
+                            }
                         }
                     }
                 }
@@ -365,17 +380,17 @@ private fun LegendItem(color: Color, label: String) {
 }
 
 @Composable
-private fun Card(content: @Composable () -> Unit) {
+private fun Card(compact: Boolean = false, content: @Composable () -> Unit) {
     Surface(
-        modifier = Modifier.widthIn(max = 380.dp),
+        modifier = Modifier.widthIn(max = if (compact) 520.dp else 380.dp),
         shape = RoundedCornerShape(18.dp),
         color = PianoColors.Panel,
         contentColor = PianoColors.Text,
         border = BorderStroke(1.dp, PianoColors.Line),
     ) {
         Column(
-            Modifier.padding(horizontal = 22.dp, vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+            Modifier.padding(horizontal = 22.dp, vertical = if (compact) 10.dp else 16.dp),
+            verticalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 10.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             content()
@@ -391,9 +406,10 @@ private fun StartCard(
     onHand: (Int) -> Unit,
     again: Boolean,
     fits: Boolean,
+    compact: Boolean,
     onStart: () -> Unit,
 ) {
-    Card {
+    Card(compact) {
         Text(
             stringResource(
                 when (mode) {
@@ -403,21 +419,32 @@ private fun StartCard(
                 },
             ),
             color = PianoColors.Muted,
-            fontSize = 14.sp,
+            fontSize = if (compact) 13.sp else 14.sp,
             textAlign = TextAlign.Center,
         )
 
-        if (showHands) {
+        val hands: @Composable () -> Unit = {
             Segmented(
                 options = listOf(R.string.hand_both, R.string.hand_right, R.string.hand_left).map { stringResource(it) },
                 selectedIndex = handIndex,
                 onSelect = onHand,
             )
         }
+        val startButton: @Composable () -> Unit = {
+            BarButton(onClick = onStart, primary = true) {
+                Icon(if (again) Icons.Rounded.Replay else Icons.Rounded.PlayArrow, contentDescription = null, Modifier.size(18.dp))
+                Text(stringResource(if (again) R.string.play_again else R.string.start))
+            }
+        }
 
-        BarButton(onClick = onStart, primary = true) {
-            Icon(if (again) Icons.Rounded.Replay else Icons.Rounded.PlayArrow, contentDescription = null, Modifier.size(18.dp))
-            Text(stringResource(if (again) R.string.play_again else R.string.start))
+        if (compact && showHands) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                hands()
+                startButton()
+            }
+        } else {
+            if (showHands) hands()
+            startButton()
         }
 
         if (!fits) {

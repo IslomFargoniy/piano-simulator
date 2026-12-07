@@ -26,6 +26,7 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -224,7 +225,18 @@ private fun MetronomeButton(enabled: Boolean, bpm: Int, onChange: (enabled: Bool
             Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     Text(stringResource(R.string.metronome), Modifier.weight(1f), fontSize = 14.sp)
-                    Switch(checked = enabled, onCheckedChange = { onChange(it, bpm) })
+                    Switch(
+                        checked = enabled,
+                        onCheckedChange = { onChange(it, bpm) },
+                        colors = SwitchDefaults.colors(
+                            checkedThumbColor = PianoColors.KeyWhite,
+                            checkedTrackColor = PianoColors.SkyDeep,
+                            checkedBorderColor = PianoColors.SkyDeep,
+                            uncheckedThumbColor = PianoColors.Muted,
+                            uncheckedTrackColor = PianoColors.Ground,
+                            uncheckedBorderColor = PianoColors.Muted,
+                        ),
+                    )
                 }
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     IconBarButton(Icons.Rounded.Remove, stringResource(R.string.slower), { onChange(enabled, bpm - BPM_STEP) })

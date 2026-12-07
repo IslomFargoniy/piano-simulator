@@ -21,8 +21,8 @@ android {
         applicationId = "uz.simulator.piano"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
 
         buildConfigField("String", "API_BASE_URL", "\"https://piano.simulator.uz/api/v1/\"")
         // Google Cloud'dagi OAuth "Web application" client ID (serverdagi GOOGLE_CLIENT_ID bilan bir xil).
