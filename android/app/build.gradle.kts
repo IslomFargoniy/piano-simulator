@@ -26,12 +26,10 @@ android {
 
         buildConfigField("String", "API_BASE_URL", "\"https://piano.simulator.uz/api/v1/\"")
         // Google Cloud'dagi OAuth "Web application" client ID (serverdagi GOOGLE_CLIENT_ID bilan bir xil).
-        // local.properties: google.webClientId=...apps.googleusercontent.com
-        buildConfigField(
-            "String",
-            "GOOGLE_WEB_CLIENT_ID",
-            "\"${localProps.getProperty("google.webClientId", "")}\"",
-        )
+        // Maxfiy emas: gradle.properties'da turadi; local.properties'dagi qiymat uni almashtiradi.
+        val googleWebClientId = localProps.getProperty("google.webClientId")
+            ?: providers.gradleProperty("google.webClientId").getOrElse("")
+        buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"$googleWebClientId\"")
 
         ndk {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64")
