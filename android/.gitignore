@@ -1,0 +1,17 @@
+*.iml
+.gradle
+.kotlin
+/local.properties
+/.idea
+.DS_Store
+/build
+/app/build
+/app/.cxx
+/captures
+.externalNativeBuild
+.cxx
+# Imzo kaliti va uning parollari hech qachon git'ga tushmaydi
+/keystore
+/keystore.properties
+*.keystore
+*.jks

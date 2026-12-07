@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Piano Simulator</string>
+
+    <string name="loading_sounds">Tovushlar yuklanmoqda… %1$d%%</string>
+    <string name="sounds_failed">Tovushlarni yuklab bo‘lmadi.</string>
+    <string name="retry">Qayta urinish</string>
+    <string name="back">Orqaga</string>
+    <string name="profile">Profil</string>
+
+    <string name="octave_down">Bir oktava pastga</string>
+    <string name="octave_up">Bir oktava yuqoriga</string>
+    <string name="pedal">Pedal</string>
+    <string name="note_names">Nota nomlari</string>
+    <string name="note_names_short">Nomlar</string>
+    <string name="record">Yozish</string>
+    <string name="stop">To‘xtatish</string>
+    <string name="recording">Yozuv</string>
+    <string name="listen_take">Tinglash</string>
+    <string name="record_again">Qayta yozish</string>
+    <string name="delete_take">O‘chirish</string>
+    <string name="bpm">%1$d BPM</string>
+    <string name="metronome">Metronom</string>
+    <string name="slower">Sekinroq</string>
+    <string name="faster">Tezroq</string>
+    <string name="songs">Qo‘shiqlar</string>
+
+    <string name="filter_all">Hammasi</string>
+    <string name="level_easy">Oson</string>
+    <string name="level_medium">O‘rta</string>
+    <string name="level_hard">Qiyin</string>
+    <string name="song_new">Yangi</string>
+    <string name="songs_failed">Qo‘shiqlarni yuklab bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring.</string>
+    <string name="songs_empty">Bu darajada qo‘shiq yo‘q.</string>
+    <string name="song_failed">Qo‘shiqni yuklab bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring.</string>
+
+    <string name="mode_wait">Kutish</string>
+    <string name="mode_rhythm">Ritm</string>
+    <string name="mode_listen">Tinglash</string>
+    <string name="mode_wait_hint">Qo‘shiq har bir notada to‘xtab, to‘g‘ri klavishni bosishingizni kutadi.</string>
+    <string name="mode_rhythm_hint">Qo‘shiq to‘xtamaydi: notalarni klavishga yetgan paytda bosing.</string>
+    <string name="mode_listen_hint">Qo‘shiqni pianino o‘zi chalib beradi.</string>
+    <string name="hand_both">Ikkala qo‘l</string>
+    <string name="hand_right">O‘ng</string>
+    <string name="hand_left">Chap</string>
+    <string name="start">Boshlash</string>
+    <string name="play_again">Qayta chalish</string>
+    <string name="best_score">Eng yaxshi natija: %1$d%%</string>
+    <string name="legend_right">O‘ng qo‘l</string>
+    <string name="legend_left">Chap qo‘l</string>
+    <string name="legend_now">Hozir bosing</string>
+    <string name="does_not_fit">Bu qo‘shiq ekranga to‘liq sig‘madi — ◀ ▶ bilan klaviaturani suring.</string>
+
+    <string name="result_score">%1$d%%</string>
+    <string name="result_counts">To‘g‘ri: %1$d / %2$d · Xato bosishlar: %3$d</string>
+    <string name="result_counts_rhythm">To‘g‘ri: %1$d / %2$d · Xato: %3$d · O‘tkazib yuborilgan: %4$d</string>
+    <string name="result_stars">%1$d / 3 yulduz</string>
+    <string name="result_new_record">Yangi rekord — natija saqlandi</string>
+    <string name="result_saved">Natija saqlandi</string>
+    <string name="result_not_saved">Natijani saqlab bo‘lmadi (internet yo‘q).</string>
+    <string name="result_sign_in">Natijalarni saqlash uchun kiring</string>
+
+    <string name="sign_in_title">Natijalaringizni saqlang</string>
+    <string name="sign_in_body">Kirganingizdan keyin har bir qo‘shiqdagi eng yaxshi natijangiz saqlanadi va saytdagi kabinetingiz bilan bir xil bo‘ladi.</string>
+    <string name="sign_in_note">Erkin chalish va qo‘shiqlar kirmasdan ham ishlaydi.</string>
+    <string name="sign_in_google">Google bilan kirish</string>
+    <string name="sign_in_later">Keyinroq</string>
+    <string name="sign_in_privacy">Faqat ismingiz va email manzilingiz olinadi. Parol kerak emas.</string>
+    <string name="sign_in_failed">Google orqali kirib bo‘lmadi. Qaytadan urinib ko‘ring.</string>
+    <string name="sign_in_not_configured">Google orqali kirish hali sozlanmagan.</string>
+    <string name="signed_in_as">Siz kirgansiz</string>
+    <string name="sign_out">Chiqish</string>
+</resources>
