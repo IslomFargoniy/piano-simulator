@@ -9,6 +9,7 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
     Route::middleware('throttle:10,1')->group(function () {
         Route::post('register', [AuthController::class, 'register'])->name('register');
         Route::post('login', [AuthController::class, 'login'])->name('login');
+        Route::post('auth/google', [AuthController::class, 'google'])->name('auth.google');
     });
 
     Route::get('songs', [SongController::class, 'index'])->name('songs.index');

@@ -3,15 +3,19 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Actions\Fortify\CreateNewUser;
+use App\Exceptions\InvalidGoogleToken;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Api\V1\GoogleLoginRequest;
 use App\Http\Requests\Api\V1\LoginRequest;
 use App\Http\Resources\UserResource;
 use App\Models\User;
+use App\Support\Auth\GoogleIdTokenVerifier;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
@@ -43,14 +47,49 @@ class AuthController extends Controller
             ]);
         }
 
-        // A token would skip the second factor, so such accounts stay web-only.
-        if ($user->two_factor_confirmed_at !== null) {
+        $this->refuseTwoFactorAccount($user, 'email');
+
+        return $this->tokenResponse($user, $request->string('device_name')->value());
+    }
+
+    /**
+     * Sign in with a Google ID token, creating the account on first use.
+     *
+     * An existing account with the same (Google-verified) email is linked
+     * rather than duplicated.
+     */
+    public function google(GoogleLoginRequest $request, GoogleIdTokenVerifier $verifier): JsonResponse
+    {
+        try {
+            $google = $verifier->verify($request->string('id_token')->value());
+        } catch (InvalidGoogleToken) {
             throw ValidationException::withMessages([
-                'email' => 'Bu akkauntda ikki bosqichli himoya yoqilgan. Ilovaga kirish uchun uni saytda o‘chiring.',
+                'id_token' => 'Google orqali kirib bo‘lmadi. Qaytadan urinib ko‘ring.',
             ]);
         }
 
-        return $this->tokenResponse($user, $request->string('device_name')->value());
+        $user = User::query()->where('google_id', $google->id)->first()
+            ?? User::query()->where('email', $google->email)->first();
+
+        if ($user === null) {
+            $user = User::query()->forceCreate([
+                'name' => $google->name,
+                'email' => $google->email,
+                'google_id' => $google->id,
+                'email_verified_at' => now(),
+                'password' => Str::random(40),
+            ]);
+        } else {
+            $this->refuseTwoFactorAccount($user, 'id_token');
+
+            $user->forceFill([
+                'google_id' => $google->id,
+                'email_verified_at' => $user->email_verified_at ?? now(),
+            ])->save();
+        }
+
+        return $this->tokenResponse($user, $request->string('device_name')->value())
+            ->setStatusCode($user->wasRecentlyCreated ? 201 : 200);
     }
 
     /**
@@ -69,6 +108,18 @@ class AuthController extends Controller
         $request->user()->currentAccessToken()->delete();
 
         return response()->noContent();
+    }
+
+    /**
+     * A token would skip the second factor, so such accounts stay web-only.
+     */
+    private function refuseTwoFactorAccount(User $user, string $field): void
+    {
+        if ($user->two_factor_confirmed_at !== null) {
+            throw ValidationException::withMessages([
+                $field => 'Bu akkauntda ikki bosqichli himoya yoqilgan. Ilovaga kirish uchun uni saytda o‘chiring.',
+            ]);
+        }
     }
 
     private function tokenResponse(User $user, string $deviceName): JsonResponse
