@@ -10,6 +10,7 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
         Route::post('register', [AuthController::class, 'register'])->name('register');
         Route::post('login', [AuthController::class, 'login'])->name('login');
         Route::post('auth/google', [AuthController::class, 'google'])->name('auth.google');
+        Route::post('auth/apple', [AuthController::class, 'apple'])->name('auth.apple');
     });
 
     Route::get('songs', [SongController::class, 'index'])->name('songs.index');

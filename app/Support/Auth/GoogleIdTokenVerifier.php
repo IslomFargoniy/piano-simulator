@@ -10,11 +10,12 @@ use Illuminate\Support\Facades\Http;
 use Throwable;
 
 /**
- * Checks the ID token the Android app receives from "Sign in with Google".
+ * Checks the ID token the mobile apps receive from "Sign in with Google".
  *
  * The token is a JWT signed by Google. It is trusted only when the signature
  * matches one of Google's published keys, it has not expired, it was issued
- * for this application's client ID, and the email in it is verified.
+ * for one of this application's client IDs (Android uses the web client,
+ * iOS its own), and the email in it is verified.
  */
 class GoogleIdTokenVerifier
 {
@@ -29,9 +30,9 @@ class GoogleIdTokenVerifier
      */
     public function verify(string $idToken): GoogleAccount
     {
-        $clientId = config('services.google.client_id');
+        $clientIds = $this->clientIds();
 
-        if (! is_string($clientId) || $clientId === '') {
+        if ($clientIds === []) {
             throw new InvalidGoogleToken('Google sign-in is not configured.');
         }
 
@@ -45,7 +46,7 @@ class GoogleIdTokenVerifier
             throw new InvalidGoogleToken('The token was not issued by Google.');
         }
 
-        if (($claims['aud'] ?? null) !== $clientId) {
+        if (! in_array($claims['aud'] ?? null, $clientIds, true)) {
             throw new InvalidGoogleToken('The token was issued for another application.');
         }
 
@@ -58,6 +59,19 @@ class GoogleIdTokenVerifier
             email: mb_strtolower($claims['email']),
             name: is_string($claims['name'] ?? null) ? $claims['name'] : $claims['email'],
         );
+    }
+
+    /**
+     * The OAuth client IDs a token may be issued for.
+     *
+     * @return list<string>
+     */
+    private function clientIds(): array
+    {
+        return array_values(array_filter(
+            [config('services.google.client_id'), config('services.google.ios_client_id')],
+            fn (mixed $id): bool => is_string($id) && $id !== '',
+        ));
     }
 
     /**

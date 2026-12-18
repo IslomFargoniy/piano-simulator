@@ -62,6 +62,15 @@ test('a token signed by Google for this app yields the account', function () {
         ->name->toBe('Aziza');
 });
 
+test('a token issued for the iOS client is accepted too', function () {
+    config(['services.google.ios_client_id' => 'piano-ios.apps.googleusercontent.com']);
+    $key = fakeGoogleSigningKey();
+
+    $account = app(GoogleIdTokenVerifier::class)->verify(googleIdToken($key, ['aud' => 'piano-ios.apps.googleusercontent.com']));
+
+    expect($account->id)->toBe('1234567890');
+});
+
 test('a token with a wrong claim is rejected', function (array $overrides) {
     $key = fakeGoogleSigningKey();
 
@@ -81,7 +90,7 @@ test('a token signed with a key Google did not publish is rejected', function ()
 })->throws(InvalidGoogleToken::class, 'The Google token could not be verified.');
 
 test('every token is rejected while Google sign-in is not configured', function () {
-    config(['services.google.client_id' => null]);
+    config(['services.google.client_id' => null, 'services.google.ios_client_id' => null]);
     $key = fakeGoogleSigningKey();
 
     app(GoogleIdTokenVerifier::class)->verify(googleIdToken($key));

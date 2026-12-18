@@ -15,14 +15,14 @@ export default function DeleteAccount({
             title="Hisobni o‘chirish"
             intro={
                 <p>
-                    Piano Simulator hisobingizni (sayt va Android ilovasi uchun
-                    bitta) va unga tegishli barcha ma’lumotlarni quyidagi
+                    Piano Simulator hisobingizni (sayt, Android va iOS ilovalari
+                    uchun bitta) va unga tegishli barcha ma’lumotlarni quyidagi
                     usullardan biri bilan o‘chirishingiz mumkin.
                 </p>
             }
             sections={[
                 {
-                    title: '1. Android ilovasida',
+                    title: '1. Ilovada (Android yoki iOS)',
                     body: (
                         <ul>
                             <li>
@@ -49,9 +49,9 @@ export default function DeleteAccount({
                                 bosing va parolingizni kiriting.
                             </li>
                             <li>
-                                Hisobni ilovada Google orqali ochgan bo‘lsangiz
-                                va saytda parolingiz bo‘lmasa, 1- yoki 3-usuldan
-                                foydalaning.
+                                Hisobni ilovada Google yoki Apple orqali ochgan
+                                bo‘lsangiz va saytda parolingiz bo‘lmasa, 1-
+                                yoki 3-usuldan foydalaning.
                             </li>
                         </ul>
                     ),
@@ -72,10 +72,10 @@ export default function DeleteAccount({
                         <>
                             <p>
                                 Darhol va butunlay: ism, email manzil, parol
-                                xeshi, Google hisobi identifikatori, barcha
-                                qo‘shiq natijalari va barcha qurilmalardagi
-                                kirish tokenlari. Hech narsa alohida saqlanib
-                                qolmaydi.
+                                xeshi, Google va Apple hisobi identifikatorlari,
+                                barcha qo‘shiq natijalari va barcha
+                                qurilmalardagi kirish tokenlari. Hech narsa
+                                alohida saqlanib qolmaydi.
                             </p>
                             <p>
                                 Faqat serverning texnik jurnallari (IP manzil va
@@ -95,13 +95,13 @@ export default function DeleteAccount({
                 intro: (
                     <p>
                         You can delete your Piano Simulator account (one account
-                        for the website and the Android app) and all of its data
-                        in any of these ways.
+                        for the website and the Android and iOS apps) and all of
+                        its data in any of these ways.
                     </p>
                 ),
                 sections: [
                     {
-                        title: '1. In the Android app',
+                        title: '1. In the app (Android or iOS)',
                         body: (
                             <ul>
                                 <li>
@@ -130,8 +130,8 @@ export default function DeleteAccount({
                                 </li>
                                 <li>
                                     If you created the account in the app with
-                                    Google and have no website password, use
-                                    option 1 or 3.
+                                    Google or Apple and have no website
+                                    password, use option 1 or 3.
                                 </li>
                             </ul>
                         ),
@@ -152,9 +152,10 @@ export default function DeleteAccount({
                             <>
                                 <p>
                                     Immediately and permanently: your name,
-                                    email address, password hash, Google account
-                                    ID, all song results and the sign-in tokens
-                                    on every device. Nothing is kept.
+                                    email address, password hash, Google and
+                                    Apple account IDs, all song results and the
+                                    sign-in tokens on every device. Nothing is
+                                    kept.
                                 </p>
                                 <p>
                                     Only the server’s technical logs (IP address

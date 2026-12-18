@@ -14,7 +14,7 @@ class LegalController extends Controller
     {
         return Inertia::render('legal/privacy', [
             'contactEmail' => config('app.contact_email'),
-            'updatedAt' => '2026-12-07',
+            'updatedAt' => '2026-12-18',
         ]);
     }
 

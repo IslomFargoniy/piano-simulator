@@ -23,8 +23,8 @@ export default function Privacy({ contactEmail, updatedAt }: PrivacyProps) {
                     <p>Oxirgi yangilanish: {updatedAt}</p>
                     <p>
                         Bu siyosat Piano Simulator sayti (piano.simulator.uz) va
-                        Android ilovasi (uz.simulator.piano) qanday ma’lumot
-                        olishini, nima uchun ishlatishini va uni qanday
+                        Android va iOS ilovalari (uz.simulator.piano) qanday
+                        ma’lumot olishini, nima uchun ishlatishini va uni qanday
                         o‘chirish mumkinligini tushuntiradi.
                     </p>
                 </>
@@ -64,11 +64,13 @@ export default function Privacy({ contactEmail, updatedAt }: PrivacyProps) {
                                 va natijalaringizni ko‘rsatish uchun.
                             </li>
                             <li>
-                                <b>Google hisobi identifikatori</b> — “Google
-                                bilan kirish”dan foydalansangiz. Google’dan
-                                faqat ism, email va shu identifikator olinadi;
-                                kontaktlar, fayllar yoki boshqa ma’lumotlarga
-                                ruxsat so‘ralmaydi.
+                                <b>Google yoki Apple hisobi identifikatori</b> —
+                                “Google bilan kirish” yoki “Apple bilan
+                                kirish”dan foydalansangiz. Ulardan faqat ism,
+                                email va shu identifikator olinadi; kontaktlar,
+                                fayllar yoki boshqa ma’lumotlarga ruxsat
+                                so‘ralmaydi. Apple’da emailingizni yashirsangiz,
+                                Apple bergan yashirin manzil saqlanadi.
                             </li>
                             <li>
                                 <b>Parol</b> — saytda email va parol bilan
@@ -104,7 +106,8 @@ export default function Privacy({ contactEmail, updatedAt }: PrivacyProps) {
                             </li>
                             <li>
                                 Android ilovasi faqat internetga ulanish
-                                ruxsatini so‘raydi: mikrofon, kamera, joylashuv
+                                ruxsatini so‘raydi, iOS ilovasi esa hech qanday
+                                ruxsat so‘ramaydi: mikrofon, kamera, joylashuv
                                 yoki kontaktlarga kirmaydi.
                             </li>
                         </ul>
@@ -138,9 +141,10 @@ export default function Privacy({ contactEmail, updatedAt }: PrivacyProps) {
                             Hech kimga sotilmaydi va berilmaydi. Ma’lumotlar
                             xizmatning o‘z serverida saqlanadi va internet
                             orqali faqat shifrlangan (HTTPS) ulanishda
-                            uzatiladi. “Google bilan kirish”da kirish
-                            jarayonining o‘zini Google bajaradi va u o‘z
-                            maxfiylik siyosatiga amal qiladi.
+                            uzatiladi. “Google bilan kirish” va “Apple bilan
+                            kirish”da kirish jarayonining o‘zini Google yoki
+                            Apple bajaradi va ular o‘z maxfiylik siyosatiga amal
+                            qiladi.
                         </p>
                     ),
                 },
@@ -156,8 +160,8 @@ export default function Privacy({ contactEmail, updatedAt }: PrivacyProps) {
                                 yozing.
                             </p>
                             <p>
-                                Hisob o‘chirilganda ism, email, Google
-                                identifikatori, natijalar va barcha kirish
+                                Hisob o‘chirilganda ism, email, Google va Apple
+                                identifikatorlari, natijalar va barcha kirish
                                 tokenlari darhol o‘chiriladi. Batafsil:{' '}
                                 {deletePage}.
                             </p>
@@ -194,9 +198,9 @@ export default function Privacy({ contactEmail, updatedAt }: PrivacyProps) {
                         <p>Last updated: {updatedAt}</p>
                         <p>
                             This policy explains what the Piano Simulator
-                            website (piano.simulator.uz) and Android app
-                            (uz.simulator.piano) collect, why, and how to delete
-                            it.
+                            website (piano.simulator.uz) and Android and iOS
+                            apps (uz.simulator.piano) collect, why, and how to
+                            delete it.
                         </p>
                     </>
                 ),
@@ -235,10 +239,13 @@ export default function Privacy({ contactEmail, updatedAt }: PrivacyProps) {
                                     your account and show your results.
                                 </li>
                                 <li>
-                                    <b>Google account ID</b> — if you use “Sign
-                                    in with Google”. We receive only your name,
-                                    email and this ID; we never ask for
-                                    contacts, files or other data.
+                                    <b>Google or Apple account ID</b> — if you
+                                    use “Sign in with Google” or “Sign in with
+                                    Apple”. We receive only your name, email and
+                                    this ID; we never ask for contacts, files or
+                                    other data. If you hide your email with
+                                    Apple, we store the private relay address
+                                    Apple gives us.
                                 </li>
                                 <li>
                                     <b>Password</b> — if you register on the
@@ -272,7 +279,8 @@ export default function Privacy({ contactEmail, updatedAt }: PrivacyProps) {
                                 </li>
                                 <li>
                                     The Android app requests only internet
-                                    access: it does not use the microphone,
+                                    access and the iOS app requests no
+                                    permissions: neither uses the microphone,
                                     camera, location or contacts.
                                 </li>
                             </ul>
@@ -299,9 +307,9 @@ export default function Privacy({ contactEmail, updatedAt }: PrivacyProps) {
                                 We do not sell or share your data with anyone.
                                 It is stored on the service’s own server and
                                 always sent over encrypted HTTPS connections.
-                                With “Sign in with Google”, the sign-in itself
-                                is handled by Google under its own privacy
-                                policy.
+                                With “Sign in with Google” or “Sign in with
+                                Apple”, the sign-in itself is handled by Google
+                                or Apple under their own privacy policies.
                             </p>
                         ),
                     },
@@ -317,8 +325,9 @@ export default function Privacy({ contactEmail, updatedAt }: PrivacyProps) {
                                 </p>
                                 <p>
                                     Deleting the account immediately removes
-                                    your name, email, Google ID, results and all
-                                    sign-in tokens. Details: {deletePage}.
+                                    your name, email, Google and Apple IDs,
+                                    results and all sign-in tokens. Details:{' '}
+                                    {deletePage}.
                                 </p>
                             </>
                         ),

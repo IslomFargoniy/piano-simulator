@@ -3,12 +3,15 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Actions\Fortify\CreateNewUser;
+use App\Exceptions\InvalidAppleToken;
 use App\Exceptions\InvalidGoogleToken;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Api\V1\AppleLoginRequest;
 use App\Http\Requests\Api\V1\GoogleLoginRequest;
 use App\Http\Requests\Api\V1\LoginRequest;
 use App\Http\Resources\UserResource;
 use App\Models\User;
+use App\Support\Auth\AppleIdTokenVerifier;
 use App\Support\Auth\GoogleIdTokenVerifier;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\JsonResponse;
@@ -84,6 +87,55 @@ class AuthController extends Controller
 
             $user->forceFill([
                 'google_id' => $google->id,
+                'email_verified_at' => $user->email_verified_at ?? now(),
+            ])->save();
+        }
+
+        return $this->tokenResponse($user, $request->string('device_name')->value())
+            ->setStatusCode($user->wasRecentlyCreated ? 201 : 200);
+    }
+
+    /**
+     * Sign in with an Apple identity token, creating the account on first use.
+     *
+     * An existing account with the same (Apple-verified) email is linked
+     * rather than duplicated. Apple shares the person's name only on their
+     * first sign-in, so the app forwards it in that request.
+     */
+    public function apple(AppleLoginRequest $request, AppleIdTokenVerifier $verifier): JsonResponse
+    {
+        try {
+            $apple = $verifier->verify($request->string('identity_token')->value());
+        } catch (InvalidAppleToken) {
+            throw ValidationException::withMessages([
+                'identity_token' => 'Apple orqali kirib bo‘lmadi. Qaytadan urinib ko‘ring.',
+            ]);
+        }
+
+        $user = User::query()->where('apple_id', $apple->id)->first()
+            ?? ($apple->email === null ? null : User::query()->where('email', $apple->email)->first());
+
+        if ($user === null) {
+            if ($apple->email === null) {
+                throw ValidationException::withMessages([
+                    'identity_token' => 'Apple email manzilni bermadi. Iltimos, email bilan kirishga ruxsat bering.',
+                ]);
+            }
+
+            $name = trim($request->string('name')->value());
+
+            $user = User::query()->forceCreate([
+                'name' => $name !== '' ? $name : Str::before($apple->email, '@'),
+                'email' => $apple->email,
+                'apple_id' => $apple->id,
+                'email_verified_at' => now(),
+                'password' => Str::random(40),
+            ]);
+        } else {
+            $this->refuseTwoFactorAccount($user, 'identity_token');
+
+            $user->forceFill([
+                'apple_id' => $apple->id,
                 'email_verified_at' => $user->email_verified_at ?? now(),
             ])->save();
         }

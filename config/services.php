@@ -31,6 +31,13 @@ return [
     'google' => [
         // The OAuth "Web application" client ID; Android passes it as serverClientId.
         'client_id' => env('GOOGLE_CLIENT_ID'),
+        // The OAuth "iOS" client ID: the iOS app signs in with it directly, so its tokens carry it.
+        'ios_client_id' => env('GOOGLE_IOS_CLIENT_ID'),
+    ],
+
+    'apple' => [
+        // Sign in with Apple from the iOS app: tokens are issued for its bundle ID.
+        'client_id' => env('APPLE_CLIENT_ID', 'uz.simulator.piano'),
     ],
 
     'slack' => [
