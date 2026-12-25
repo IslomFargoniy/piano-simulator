@@ -1,0 +1,80 @@
+/** Every text of the app (Uzbek only, like the Android app). */
+enum Strings {
+    static func loadingSounds(_ percent: Int) -> String { "Tovushlar yuklanmoqda… \(percent)%" }
+    static let soundsFailed = "Tovushlarni yuklab bo‘lmadi."
+    static let retry = "Qayta urinish"
+    static let back = "Orqaga"
+    static let profile = "Profil"
+
+    static let octaveDown = "Bir oktava pastga"
+    static let octaveUp = "Bir oktava yuqoriga"
+    static let pedal = "Pedal"
+    static let noteNames = "Nota nomlari"
+    static let noteNamesShort = "Nomlar"
+    static let record = "Yozish"
+    static let stop = "To‘xtatish"
+    static let recording = "Yozuv"
+    static let listenTake = "Tinglash"
+    static let recordAgain = "Qayta yozish"
+    static let deleteTake = "O‘chirish"
+    static func bpm(_ value: Int) -> String { "\(value) BPM" }
+    static let metronome = "Metronom"
+    static let slower = "Sekinroq"
+    static let faster = "Tezroq"
+    static let songs = "Qo‘shiqlar"
+
+    static let filterAll = "Hammasi"
+    static let levelEasy = "Oson"
+    static let levelMedium = "O‘rta"
+    static let levelHard = "Qiyin"
+    static let songNew = "Yangi"
+    static let songsFailed = "Qo‘shiqlarni yuklab bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring."
+    static let songsEmpty = "Bu darajada qo‘shiq yo‘q."
+    static let songFailed = "Qo‘shiqni yuklab bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring."
+
+    static let modeWait = "Kutish"
+    static let modeRhythm = "Ritm"
+    static let modeListen = "Tinglash"
+    static let modeWaitHint = "Qo‘shiq har bir notada to‘xtab, to‘g‘ri klavishni bosishingizni kutadi."
+    static let modeRhythmHint = "Qo‘shiq to‘xtamaydi: notalarni klavishga yetgan paytda bosing."
+    static let modeListenHint = "Qo‘shiqni pianino o‘zi chalib beradi."
+    static let handBoth = "Ikkala qo‘l"
+    static let handRight = "O‘ng"
+    static let handLeft = "Chap"
+    static let start = "Boshlash"
+    static let playAgain = "Qayta chalish"
+    static func bestScore(_ score: Int) -> String { "Eng yaxshi natija: \(score)%" }
+    static let legendRight = "O‘ng qo‘l"
+    static let legendLeft = "Chap qo‘l"
+    static let legendNow = "Hozir bosing"
+    static let doesNotFit = "Bu qo‘shiq ekranga to‘liq sig‘madi — ◀ ▶ bilan klaviaturani suring."
+
+    static func resultCounts(_ hits: Int, _ total: Int, _ wrong: Int) -> String { "To‘g‘ri: \(hits) / \(total) · Xato bosishlar: \(wrong)" }
+    static func resultCountsRhythm(_ hits: Int, _ total: Int, _ wrong: Int, _ missed: Int) -> String {
+        "To‘g‘ri: \(hits) / \(total) · Xato: \(wrong) · O‘tkazib yuborilgan: \(missed)"
+    }
+    static func resultStars(_ count: Int) -> String { "\(count) / 3 yulduz" }
+    static let resultNewRecord = "Yangi rekord — natija saqlandi"
+    static let resultSaved = "Natija saqlandi"
+    static let resultNotSaved = "Natijani saqlab bo‘lmadi (internet yo‘q)."
+    static let resultSignIn = "Natijalarni saqlash uchun kiring"
+
+    static let signInTitle = "Natijalaringizni saqlang"
+    static let signInBody = "Kirganingizdan keyin har bir qo‘shiqdagi eng yaxshi natijangiz saqlanadi va saytdagi kabinetingiz bilan bir xil bo‘ladi."
+    static let signInNote = "Erkin chalish va qo‘shiqlar kirmasdan ham ishlaydi."
+    static let signInGoogle = "Google bilan kirish"
+    static let signInLater = "Keyinroq"
+    static let signInPrivacy = "Faqat ismingiz va email manzilingiz olinadi. Parol kerak emas."
+    static let signInGoogleFailed = "Google orqali kirib bo‘lmadi. Qaytadan urinib ko‘ring."
+    static let signInAppleFailed = "Apple orqali kirib bo‘lmadi. Qaytadan urinib ko‘ring."
+    static let signedInAs = "Siz kirgansiz"
+    static let signOut = "Chiqish"
+    static let deleteAccount = "Hisobni o‘chirish"
+    static let deleteAccountTitle = "Hisobni o‘chirasizmi?"
+    static let deleteAccountBody = "Ismingiz, email manzilingiz va barcha natijalaringiz serverdan butunlay o‘chiriladi. Buni qaytarib bo‘lmaydi."
+    static let deleteAccountConfirm = "Butunlay o‘chirish"
+    static let cancel = "Bekor qilish"
+    static let deleteAccountFailed = "Hisobni o‘chirib bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring."
+    static let accountDeleted = "Hisobingiz va natijalaringiz o‘chirildi."
+    static let privacyPolicy = "Maxfiylik siyosati"
+}
