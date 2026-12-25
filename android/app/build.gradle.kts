@@ -2,7 +2,6 @@ import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
 }
@@ -21,8 +20,8 @@ android {
         applicationId = "uz.simulator.piano"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.0.1"
+        versionCode = 3
+        versionName = "1.0.2"
 
         buildConfigField("String", "API_BASE_URL", "\"https://piano.simulator.uz/api/v1/\"")
         // Google Cloud'dagi OAuth "Web application" client ID (serverdagi GOOGLE_CLIENT_ID bilan bir xil).
